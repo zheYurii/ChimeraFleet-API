@@ -104,9 +104,8 @@ app.UseHttpsRedirection();
 // Dodajemy uzycie CORS
 app.UseCors("CorsPolicy");
 
-app.UseAuthorization();
-
 app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllers();
 

@@ -3,6 +3,7 @@ using Cars.API.DTOs;
 using Cars.API.Services;
 using Cars.Domain;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 
 namespace Cars.API.Controllers;
