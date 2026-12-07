@@ -101,7 +101,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles(); // Dodajemy obsługę plików statycznych, aby umożliwić dostęp do zdjęć samochodów
 // Dodajemy uzycie CORS
+app.UseRouting();
 app.UseCors("CorsPolicy");
 
 app.UseAuthentication();
@@ -119,6 +121,9 @@ try
     await context.Database.MigrateAsync();
     // Wywolujemy Seedowanie
     await Seed.SeedData(context);
+
+    await FeatureSeed.SeedAsync(context);
+
     var userManager = services.GetRequiredService<UserManager<AppUser>>();
     var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
 
